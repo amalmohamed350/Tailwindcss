@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Traffic Light Auto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-white-900">
+
+  <!-- Traffic Light Box -->
+  <div class="bg-black w-32 py-6 rounded-2xl flex flex-col items-center space-y-6 shadow-2xl">
+    
+    <div id="red" class="w-20 h-20 rounded-full bg-red-500 opacity-30"></div>
+    <div id="yellow" class="w-20 h-20 rounded-full bg-yellow-400 opacity-30"></div>
+    <div id="green" class="w-20 h-20 rounded-full bg-green-500 opacity-30"></div>
+
+  </div>
+
+  <script>
+    const red = document.getElementById("red");
+    const yellow = document.getElementById("yellow");
+    const green = document.getElementById("green");
+
+    let currentLight = 0;
+
+    function changeLight() {
+      // Reset all lights
+      red.classList.add("opacity-30");
+      yellow.classList.add("opacity-30");
+      green.classList.add("opacity-30");
+
+      // Remove glow first
+      red.classList.remove("shadow-[0_0_40px_rgba(239,68,68,0.9)]");
+      yellow.classList.remove("shadow-[0_0_40px_rgba(250,204,21,0.9)]");
+      green.classList.remove("shadow-[0_0_40px_rgba(34,197,94,0.9)]");
+
+      if (currentLight === 0) {
+        red.classList.remove("opacity-30");
+        red.classList.add("shadow-[0_0_40px_rgba(239,68,68,0.9)]");
+      } 
+      else if (currentLight === 1) {
+        yellow.classList.remove("opacity-30");
+        yellow.classList.add("shadow-[0_0_40px_rgba(250,204,21,0.9)]");
+      } 
+      else {
+        green.classList.remove("opacity-30");
+        green.classList.add("shadow-[0_0_40px_rgba(34,197,94,0.9)]");
+      }
+
+      currentLight = (currentLight + 1) % 3;
+    }
+
+    // Change every 2 seconds
+    setInterval(changeLight, 2000);
+
+    // Start immediately
+    changeLight();
+  </script>
+
+</body>
+</html>
